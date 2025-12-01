@@ -1,0 +1,142 @@
+# Maven / Java
+/target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+buildNumber.properties
+
+# Jetty / servlet containers
+work/
+logs/
+*.log
+
+# IDEs
+/.idea/
+/*.iml
+*.iws
+/.project
+/.classpath
+/.settings/
+
+# VS Code
+.vscode/
+
+# Eclipse
+.settings/
+bin/
+
+# NetBeans
+nbproject/private/
+
+# Gradle (if present)
+.gradle/
+build/
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test / coverage / reports
+coverage-reports/
+jacoco.exec
+*.exec
+surefire-reports/
+failsafe-reports/
+
+# Local env / secrets
+.env
+local.properties
+credentials.properties
+secrets.* 
+
+# Temporary files
+tmp/
+*.tmp
+tmp-*/
+
+# Docker overrides
+docker-compose.override.yml
+
+# Misc
+/dist/
+node_modules/
+
+# Maven / Java
+/target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+buildNumber.properties
+
+# Jetty / servlet containers
+work/
+logs/
+*.log
+
+# IDEs
+/.idea/
+/*.iml
+*.iws
+/.project
+/.classpath
+/.settings/
+
+# VS Code
+.vscode/
+
+# Eclipse
+.settings/
+bin/
+
+# NetBeans
+nbproject/private/
+
+# Gradle (if present)
+.gradle/
+build/
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test / coverage / reports
+coverage-reports/
+jacoco.exec
+*.exec
+surefire-reports/
+failsafe-reports/
+
+# Local env / secrets
+.env
+local.properties
+credentials.properties
+secrets.* 
+
+# Temporary files
+tmp/
+*.tmp
+tmp-*/
+
+# Docker overrides
+docker-compose.override.yml
+
+# Misc
+/dist/
