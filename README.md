@@ -1,11 +1,25 @@
-# Java Jetty Application
+# Jetty JSON Streaming Demo
 
-This project is a simple Java application that uses an embedded Jetty server to serve HTTP requests. It includes a basic servlet that responds with a greeting message.
+A small Java application that demonstrates how to stream large JSON payloads from an embedded Jetty server without retaining the entire dataset in memory.
 
-## Project Structure
+This repository is intended as a focused example for:
+- Writing large JSON arrays directly to the HTTP response using Jackson's streaming API (JsonGenerator / ObjectWriter).
+- Keeping memory usage constant by producing and serializing items one-by-one (from iterators, cursors, or streams).
+- Registering custom serializers (Jackson modules) and reusing a single ObjectMapper for performance.
+- Options for improving scalability (async servlets, non-blocking I/O, reactive stacks).
 
+## Requirements
+- JDK 21 installed and JAVA_HOME pointing to it
+- Maven
+
+## Key concepts demonstrated
+- Streaming an array as a field in a larger JSON object (e.g. {"orders": [ ... ]}).
+- Iterating a Stream/Iterator with minimal buffering and periodically flushing the JsonGenerator so clients receive partial data.
+- Using a single, preconfigured ObjectMapper with custom serializers (e.g., PaymentSerializer) registered via SimpleModule.
+
+## Project layout (relevant)
 ```
-java-jetty-app
+jetty-json-streaming-api
 ├── src
 │   ├── main
 │   │   ├── java
@@ -14,7 +28,7 @@ java-jetty-app
 │   │   │           └── jetty
 │   │   │               ├── Main.java
 │   │   │               └── servlet
-│   │   │                   └── HelloServlet.java
+│   │   │                   └── OrdersStreamingServlet.java
 │   │   └── resources
 │   │       └── application.properties
 │   └── test
@@ -33,7 +47,7 @@ java-jetty-app
 1. **Clone the repository**:
    ```
    git clone <repository-url>
-   cd java-jetty-app
+   cd jetty-json-streaming-api
    ```
 
 2. **Build the project**:
@@ -49,23 +63,14 @@ java-jetty-app
    ```
 
 4. **Access the application**:
-   Open your web browser and navigate to `http://localhost:8080/hello` to see the greeting message.
+   Open your web browser and navigate to `http://localhost:8080/orders` to see the json response.
 
-## Usage
-
-The application starts an embedded Jetty server on port 8080 and serves a simple greeting message at the `/hello` endpoint. You can modify the `application.properties` file to change the server configuration.
-
-## Testing
-
-Unit tests are included in the project to ensure that the server starts correctly and responds to requests. You can run the tests using:
-```
-mvn test
-```
 
 ## Dependencies
 
 This project uses the following dependencies:
 - Jetty for the embedded server
+- Jackson (jackson-core and jackson-databind) for streaming JSON generation and custom serialization
 - JUnit for testing
 
 ## License
